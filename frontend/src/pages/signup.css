@@ -1,0 +1,110 @@
+.signup {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #30cfd0, #330867);
+}
+
+/* Signup Form */
+
+.signup form {
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Fieldset */
+
+.signup fieldset {
+    border: none;
+}
+
+.signup legend {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: #330867;
+    margin-bottom: 25px;
+}
+
+/* Labels */
+
+.signup label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+/* Input Fields */
+
+.signup input[type="text"],
+.signup input[type="tel"],
+.signup input[type="email"],
+.signup input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.signup input[type="text"]:focus,
+.signup input[type="tel"]:focus,
+.signup input[type="email"]:focus,
+.signup input[type="password"]:focus {
+    border-color: #30cfd0;
+    box-shadow: 0 0 5px rgba(48, 207, 208, 0.4);
+}
+
+/* Buttons */
+
+.signup input[type="submit"],
+.signup input[type="reset"] {
+    width: 48%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.signup input[type="submit"] {
+    background: linear-gradient(135deg, #30cfd0, #330867);
+    color: white;
+    margin-right: 4%;
+}
+
+.signup input[type="reset"] {
+    background-color: #e9ecef;
+    color: #333;
+}
+
+.signup input[type="submit"]:hover,
+.signup input[type="reset"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive Design */
+
+@media (max-width: 576px) {
+    .signup form {
+        padding: 25px 20px;
+    }
+
+    .signup legend {
+        font-size: 26px;
+    }
+}

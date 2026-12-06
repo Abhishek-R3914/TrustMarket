@@ -1,0 +1,178 @@
+/* Main Page */
+.return-notifications {
+    min-height: 85vh;
+    padding: 55px 6%;
+    background: #f4f7fb;
+}
+
+/* Page Heading */
+.return-notifications h1 {
+    text-align: center;
+    color: #142b45;
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: 1px;
+    margin-bottom: 45px;
+}
+
+.return-notifications h1::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: #0d9488;
+    margin: 14px auto 0;
+    border-radius: 10px;
+}
+
+/* Empty State */
+.return-notifications > h3 {
+    max-width: 550px;
+    margin: 70px auto;
+    padding: 35px;
+    text-align: center;
+    background: #ffffff;
+    color: #64748b;
+    font-size: 18px;
+    font-weight: 500;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(20, 43, 69, 0.06);
+}
+
+/* Notification Card */
+.notification-card {
+    max-width: 1000px;
+    margin: 0 auto 28px;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    column-gap: 30px;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(20, 43, 69, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.notification-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(20, 43, 69, 0.11);
+}
+
+/* Product Image */
+.notification-card img {
+    grid-row: span 6;
+    width: 230px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #f1f5f9;
+}
+
+/* Product Name */
+.notification-card h2 {
+    color: #142b45;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 14px;
+}
+
+/* Product Information */
+.notification-card p {
+    color: #64748b;
+    font-size: 15px;
+    margin: 7px 0;
+}
+
+.notification-card p strong {
+    color: #334155;
+    font-weight: 600;
+}
+
+/* Return Status */
+.notification-card p:nth-of-type(5) {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 13px;
+    color: #0f766e;
+    background: #ccfbf1;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Confirm Return Button */
+.notification-card button {
+    justify-self: start;
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #0d9488;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.notification-card button:hover {
+    background: #0f766e;
+    transform: translateY(-2px);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .return-notifications {
+        padding: 40px 5%;
+    }
+
+    .notification-card {
+        grid-template-columns: 180px 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .notification-card img {
+        width: 180px;
+        height: 190px;
+    }
+
+    .notification-card h2 {
+        font-size: 20px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .return-notifications {
+        padding: 35px 5%;
+    }
+
+    .return-notifications h1 {
+        font-size: 25px;
+        margin-bottom: 30px;
+    }
+
+    .notification-card {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .notification-card img {
+        grid-row: auto;
+        width: 100%;
+        height: 220px;
+    }
+
+    .notification-card h2 {
+        font-size: 21px;
+        margin-top: 8px;
+    }
+
+    .notification-card button {
+        width: 100%;
+    }
+}

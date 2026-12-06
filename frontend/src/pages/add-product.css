@@ -1,0 +1,168 @@
+.add-product {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #0f172a, #1e3a5f, #172554);
+    font-family: 'Segoe UI', sans-serif;
+}
+.add-product form {
+    width: 550px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+    animation: appear 0.6s ease;
+}
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.add-product fieldset {
+    border: none;
+}
+
+.add-product legend {
+    width: 100%;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #172554;
+    margin-bottom: 35px;
+}
+
+
+.add-product label {
+    display: block;
+    font-size: 14px;
+    font-weight: 650;
+    color: #334155;
+    margin-bottom: 9px;
+}
+
+
+.add-product input[type="text"],
+.add-product input[type="number"],
+.add-product textarea,
+.add-product select {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 23px;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.add-product textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+.add-product select {
+    cursor: pointer;
+}
+
+
+.add-product input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 23px;
+    background: #ffffff;
+    color: #475569;
+    border: 2px dashed #93c5fd;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-product input[type="file"]:hover {
+    border-color: #2563eb;
+    background: #f8fbff;
+}
+
+
+.add-product input[type="text"]:focus,
+.add-product input[type="number"]:focus,
+.add-product textarea:focus,
+.add-product select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    background: #ffffff;
+}
+
+
+.product-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 12px;
+}
+
+.product-buttons input {
+    flex: 1;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+
+.product-buttons input[type="submit"] {
+    border: none;
+    color: #ffffff;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25);
+}
+
+.product-buttons input[type="submit"]:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.35);
+}
+
+
+.product-buttons input[type="reset"] {
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    background: #f8fafc;
+}
+
+.product-buttons input[type="reset"]:hover {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+    transform: translateY(-4px);
+}
+
+
+.product-buttons input:active {
+    transform: scale(0.97);
+}
+
+
+@media (max-width: 600px) {
+    .add-product form {
+        width: 100%;
+        padding: 25px;
+    }
+
+    .add-product legend {
+        font-size: 25px;
+    }
+}

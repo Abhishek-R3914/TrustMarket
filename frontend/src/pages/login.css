@@ -1,0 +1,110 @@
+.login {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #30cfd0, #330867);
+}
+
+/* Login Form */
+
+.login form {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Fieldset */
+
+.login fieldset {
+    border: none;
+}
+
+.login legend {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: #330867;
+    margin-bottom: 30px;
+}
+
+/* Form Content */
+
+.login .content {
+    display: flex;
+    flex-direction: column;
+}
+
+.login label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.login input[type="email"],
+.login input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.login input[type="email"]:focus,
+.login input[type="password"]:focus {
+    border-color: #30cfd0;
+    box-shadow: 0 0 5px rgba(48, 207, 208, 0.4);
+}
+
+/* Login Button */
+
+.login input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #30cfd0, #330867);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login input[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(51, 8, 103, 0.3);
+}
+
+/* Responsive Design */
+
+@media (max-width: 576px) {
+    .login form {
+        padding: 25px 20px;
+    }
+
+    .login legend {
+        font-size: 26px;
+    }
+}
+.login button {
+    padding: 10px 25px;
+    background: #30cfd0;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.login button:hover {
+    background: #20a5a6;
+}

@@ -1,0 +1,39 @@
+footer {
+    background: linear-gradient(135deg, #434343, #000000) !important;
+    color: white;
+    text-align: center;
+    padding: 30px 15px !important;
+    margin-top: auto;
+}
+footer h5 {
+    color: #30cfd0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+footer p {
+    font-size: 14px;
+    color: #cccccc;
+    margin-bottom: 10px;
+}
+footer p:last-child {
+    font-size: 13px;
+    color: #999999;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #444;
+}
+@media (max-width: 576px) {
+    footer {
+        padding: 25px 10px !important;
+    }
+
+    footer h5 {
+        font-size: 21px;
+    }
+
+    footer p {
+        font-size: 13px;
+    }
+}

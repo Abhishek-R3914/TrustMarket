@@ -1,0 +1,264 @@
+/* ==============================
+   HOME PAGE
+================================ */
+
+.home-page {
+    min-height: 100vh;
+    background: #f5f7fa;
+    padding-bottom: 60px;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+
+/* ==============================
+   HERO CAROUSEL
+================================ */
+
+.home-page .carousel {
+    overflow: hidden;
+}
+
+.home-page .carousel-inner {
+    border-radius: 0 0 16px 16px;
+}
+
+.home-page .carousel-item {
+    height: 480px;
+}
+
+.home-page .carousel-item img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    filter: brightness(45%);
+}
+
+.home-page .carousel-caption {
+    bottom: 105px;
+    text-align: center;
+}
+
+.home-page .carousel-caption h5 {
+    font-size: 43px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    margin-bottom: 18px;
+}
+
+.home-page .carousel-caption p {
+    font-size: 18px;
+    color: #e2e8f0;
+    font-weight: 400;
+}
+
+.home-page .carousel-indicators button {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: none;
+}
+
+
+/* ==============================
+   PRODUCTS SECTION
+================================ */
+
+.home-page .container {
+    max-width: 1250px;
+    margin-top: 65px !important;
+}
+
+.home-page h2 {
+    color: #142b45;
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 40px !important;
+    position: relative;
+}
+
+.home-page h2::after {
+    content: '';
+    display: block;
+    width: 55px;
+    height: 4px;
+    background: #0d9488;
+    border-radius: 5px;
+    margin: 13px auto 0;
+}
+
+
+/* ==============================
+   PRODUCT GRID
+================================ */
+
+.home-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+/* ==============================
+   PRODUCT CARDS
+================================ */
+
+.home-cards .card {
+    width: 100%;
+    border: 1px solid #e8edf2;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 40, 65, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-cards .card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 30px rgba(15, 40, 65, 0.12);
+}
+
+
+/* ==============================
+   PRODUCT IMAGES
+================================ */
+
+.home-cards .card-img-top {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    background: #e9eef5;
+    transition: transform 0.4s ease;
+}
+
+.home-cards .card:hover .card-img-top {
+    transform: scale(1.04);
+}
+
+
+/* ==============================
+   CARD CONTENT
+================================ */
+
+.home-cards .card-body {
+    padding: 20px;
+}
+
+.home-cards .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 15px;
+    min-height: 42px;
+}
+
+.home-cards .card-text {
+    font-size: 23px;
+    font-weight: 800;
+    color: #0d9488;
+    margin-bottom: 18px;
+}
+
+
+/* ==============================
+   VIEW DETAILS BUTTON
+================================ */
+
+.home-cards .btn-primary {
+    background: #0d9488;
+    border: 1px solid #0d9488;
+    color: #ffffff;
+    border-radius: 7px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.home-cards .btn-primary:hover {
+    background: #0f766e;
+    border-color: #0f766e;
+    transform: translateY(-2px);
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 1000px) {
+
+    .home-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .home-page .carousel-item,
+    .home-page .carousel-item img {
+        height: 350px;
+    }
+
+    .home-page .carousel-caption {
+        bottom: 65px;
+    }
+
+    .home-page .carousel-caption h5 {
+        font-size: 30px;
+    }
+
+    .home-page .carousel-caption p {
+        font-size: 15px;
+    }
+
+    .home-page h2 {
+        font-size: 28px;
+    }
+
+    .home-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .home-cards .card-img-top {
+        height: 180px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .home-page .carousel-item,
+    .home-page .carousel-item img {
+        height: 280px;
+    }
+
+    .home-page .carousel-caption {
+        bottom: 40px;
+    }
+
+    .home-page .carousel-caption h5 {
+        font-size: 23px;
+    }
+
+    .home-page .carousel-caption p {
+        font-size: 13px;
+    }
+
+    .home-page .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .home-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .home-cards .card-img-top {
+        height: 220px;
+    }
+
+}

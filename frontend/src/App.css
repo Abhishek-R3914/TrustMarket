@@ -1,0 +1,109 @@
+/* Global Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+/* Main Application */
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Page Layout */
+
+main {
+    flex: 1;
+}
+
+.home-page,
+.product-details,
+.profile,
+.rented,
+.requests,
+.return-notifications,
+.add-product {
+    min-height: 75vh;
+}
+
+/* Headings */
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Buttons */
+
+button {
+    cursor: pointer;
+}
+
+/* Images */
+
+img {
+    max-width: 100%;
+}
+
+/* Links */
+
+a {
+    text-decoration: none;
+}
+
+/* Form Elements */
+
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+/* Footer Layout */
+
+footer {
+    margin-top: auto;
+}
+
+/* Selection */
+
+::selection {
+    background-color: #30cfd0;
+    color: white;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #30cfd0;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #330867;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+}
