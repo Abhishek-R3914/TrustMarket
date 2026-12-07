@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import './home.css'
-import carousal1 from './assets/carousal1.jpg'
-import carousal2 from './assets/carousal2.jpg'
-import carousal3 from './assets/carousal3.jpg'
+import carousal1 from '../assets/carousal1.jpg'
+import carousal2 from '../assets/carousal2.jpg'
+import carousal3 from '../assets/carousal3.jpg'
 const API_URL = import.meta.env.VITE_API_URL
 
 function Home() {
