@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import './home.css'
+import carousal1 from './assets/carousal1.jpg'
+import carousal2 from './assets/carousal2.jpg'
+import carousal3 from './assets/carousal3.jpg'
 const API_URL = import.meta.env.VITE_API_URL
 
 function Home() {
@@ -27,21 +30,21 @@ function Home() {
                 </div>
                 <div className="carousel-inner">
                     <div className="carousel-item active">
-                        <img src="\src\assets\carousal1.jpg" className="d-block w-100" alt="Rental products" />
+                        <img src={carousal1} className="d-block w-100" alt="Rental products" />
                         <div className="carousel-caption d-none d-md-block">
                             <h5>Welcome to TrustMarket</h5>
                             <p>Rent what you need. Share what you own.</p>
                         </div>
                     </div>
                     <div className="carousel-item">
-                        <img src="\src\assets\carousal2.jpg" className="d-block w-100" alt="Available products" />
+                        <img src={carousal2} className="d-block w-100" alt="Available products" />
                         <div className="carousel-caption d-none d-md-block">
                             <h5>Find Products Easily</h5>
                             <p>Discover useful products available for rent.</p>
                         </div>
                     </div>
                     <div className="carousel-item">
-                        <img src="\src\assets\carousal3.jpg" className="d-block w-100" alt="Share products" />
+                        <img src={carousal3} className="d-block w-100" alt="Share products" />
                         <div className="carousel-caption d-none d-md-block">
                             <h5>Earn by Sharing</h5>
                             <p>List your unused products and earn extra income.</p>
