@@ -2,12 +2,13 @@ from flask import Flask,request,g
 from flask_cors import CORS
 import mysql.connector
 import os
+import re
 
 app = Flask(__name__)
 # CORS(app, origins=["http://localhost:5173"])
 CORS(app, origins=[
     "https://frontend-zeta-five-40.vercel.app",
-    "https://frontend-3jgvxoigj-abhishek-r3914s-projects.vercel.app"
+    re.compile(r"^https://frontend-[a-z0-9]+-abhishek-r3914s-projects\.vercel\.app$")
 ])
 
 # db = mysql.connector.connect(host = "localhost",user = "root",password = "",database = "trustmarket")
