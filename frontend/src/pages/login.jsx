@@ -18,7 +18,8 @@ function Login() {
   }
   const handleSubmit = (e) => {
     e.preventDefault()
-    axios.post('http://127.0.0.1:5000/login', user)
+    // axios.post('http://127.0.0.1:5000/login', user)
+    axios.post(`${import.meta.env.VITE_API_URL}/login`, user)
     .then(response => {
       localStorage.setItem('isLoggedIn', 'true')
       localStorage.setItem('user', JSON.stringify(response.data.user))

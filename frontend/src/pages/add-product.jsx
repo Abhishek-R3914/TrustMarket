@@ -38,10 +38,14 @@ const handleImage = (e)=>{
   const handleSubmit=(e)=>{
     e.preventDefault()
     const user = JSON.parse(localStorage.getItem('user'))
-    axios.post('http://127.0.0.1:5000/add-product',{
-      ...product,
-      seller_email:user.email
-    })
+    // axios.post('http://127.0.0.1:5000/add-product',{
+    //   ...product,
+    //   seller_email:user.email
+    // })
+    axios.post(`${import.meta.env.VITE_API_URL}/add-product`, {
+  ...product,
+  seller_email: user.email
+})
     .then(response=>{
       alert(response.data.Message)
       navigate('/')

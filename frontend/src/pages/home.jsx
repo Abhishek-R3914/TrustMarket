@@ -2,12 +2,14 @@ import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import './home.css'
+const API_URL = import.meta.env.VITE_API_URL
 
 function Home() {
     const [products, setProducts] = useState([])
     const navigate = useNavigate()
     useEffect(() => {
-        axios.get('http://127.0.0.1:5000/')
+        // axios.get('http://127.0.0.1:5000/')
+        axios.get(`${import.meta.env.VITE_API_URL}/`)
         .then(response => {
             setProducts(response.data.Products)
         })

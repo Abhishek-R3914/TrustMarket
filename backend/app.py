@@ -1,18 +1,48 @@
-from flask import Flask,request
+from flask import Flask,request,g
 from flask_cors import CORS
 import mysql.connector
+import os
 
 app = Flask(__name__)
-CORS(app, origins=["http://localhost:5173"])
+# CORS(app, origins=["http://localhost:5173"])
+CORS(app, origins=[
+    "https://frontend-zeta-five-40.vercel.app"
+])
 
-db = mysql.connector.connect(host = "localhost",user = "root",password = "",database = "trustmarket")
-if db.is_connected():
-    print("Database Connected")
+# db = mysql.connector.connect(host = "localhost",user = "root",password = "",database = "trustmarket")
+# if db.is_connected():
+#     print("Database Connected")
+    
+def get_db_connection():
+    return mysql.connector.connect(
+        host=os.environ.get("DB_HOST"),
+        port=int(os.environ.get("DB_PORT", 4000)),
+        user=os.environ.get("DB_USER"),
+        password=os.environ.get("DB_PASSWORD"),
+        database="trustmarket",
+        ssl_ca=os.path.join(
+            os.path.dirname(__file__), "ca.pem"
+        ),
+        ssl_verify_cert=True
+    )
+
+
+@app.before_request
+def connect_database():
+    if request.method != 'OPTIONS':
+        g.db = get_db_connection()
+
+@app.teardown_appcontext
+def close_database(exception=None):
+    db = g.pop('db', None)
+
+    if db is not None and db.is_connected():
+        db.close()    
     
     
 @app.route('/',methods=['GET'])
 def home():
-    cursor = db.cursor(dictionary=True)
+    cursor = g.db.cursor(dictionary=True)
     query = "SELECT * FROM products WHERE product_id NOT IN (SELECT product_id FROM rental_request WHERE status = 'Ongoing')"
     cursor.execute(query)
     products = cursor.fetchall()
@@ -28,11 +58,11 @@ def signup():
     phone = data.get('phone')
     password = data.get('password')
     
-    cursor = db.cursor()
+    cursor = g.db.cursor()
     query = "INSERT INTO users(name,email,phone,password)VALUES(%s,%s,%s,%s)"
     values = (name,email,phone,password)
     cursor.execute(query,values)
-    db.commit()
+    g.db.commit()
     cursor.close()
     
     return {"message": "Signup successful"}, 201
@@ -42,7 +72,7 @@ def login():
     data = request.get_json()
     email = data.get('email')
     password = data.get('password')
-    cursor = db.cursor(dictionary=True)
+    cursor = g.db.cursor(dictionary=True)
     query = "SELECT * FROM users WHERE email = %s"
     values = (email,)
     cursor.execute(query,values)
@@ -71,17 +101,17 @@ def add_product():
     place = data.get('place')
     seller_email = data.get('seller_email')
     
-    cursor = db.cursor()
+    cursor = g.db.cursor()
     query = "INSERT INTO products(product_name,description,year,image,`condition`,rent,place,seller_email)VALUES(%s,%s,%s,%s,%s,%s,%s,%s)"
     values = (product_name,description,year,image,condition,rent,place,seller_email)
     cursor.execute(query,values)
-    db.commit()
+    g.db.commit()
     cursor.close()
     return {"Message":"Product Added"},201
 
 @app.route('/product-details/<int:product_id>',methods=['GET'])
 def product_details(product_id):
-    cursor = db.cursor(dictionary=True)
+    cursor = g.db.cursor(dictionary=True)
     query = "SELECT * FROM products WHERE product_id = %s"
     values = (product_id,)
     cursor.execute(query,values)
@@ -94,7 +124,7 @@ def product_details(product_id):
 @app.route('/profile',methods=['GET'])
 def profile():
     email = request.args.get('email')
-    cursor = db.cursor(dictionary=True)
+    cursor = g.db.cursor(dictionary=True)
     query = "SELECT name,email,phone FROM users WHERE email = %s"
     values = (email,)
     cursor.execute(query,values)
@@ -109,7 +139,7 @@ def rental_request():
     data = request.get_json()
     product_id = data.get('product_id')
     requester_email = data.get('requester_email')
-    cursor = db.cursor(dictionary=True)
+    cursor = g.db.cursor(dictionary=True)
     query_1 = "SELECT seller_email from products WHERE product_id = %s AND seller_email != %s"
     values_1 = (product_id,requester_email)
     cursor.execute(query_1,values_1)
@@ -121,7 +151,7 @@ def rental_request():
     query = "INSERT INTO rental_request(product_id,requester_email,seller_email,status)VALUES(%s,%s,%s,%s)"
     values = (product_id,requester_email,seller_email,'Pending')
     cursor.execute(query,values)
-    db.commit()
+    g.db.commit()
     cursor.close()
     return {"Message":"Rental request sent"},201
 
@@ -133,11 +163,11 @@ def rental_approval():
     seller_email = data.get('seller_email')
     if status not in ['Ongoing','Rejected']:
         return {"Message":"Invalid status"},400
-    cursor = db.cursor()
+    cursor = g.db.cursor()
     query = "UPDATE rental_request SET status = %s WHERE request_id = %s AND status = 'Pending' AND seller_email = %s"
     values = (status,request_id,seller_email)
     cursor.execute(query,values)
-    db.commit()
+    g.db.commit()
     if cursor.rowcount>0:
         cursor.close()
         return {"Message":"Rental Request Updated"},200
@@ -148,7 +178,7 @@ def rental_approval():
 @app.route('/rented',methods = ['GET'])
 def rented():
     email = request.args.get('email')
-    cursor = db.cursor(dictionary=True)
+    cursor = g.db.cursor(dictionary=True)
     query = "SELECT * FROM rental_request WHERE requester_email = %s"
     values = (email,)
     cursor.execute(query,values)
@@ -166,7 +196,7 @@ def rented():
 @app.route('/seller-requests',methods=['GET'])
 def seller_requests():
     email = request.args.get('email')
-    cursor = db.cursor(dictionary=True)
+    cursor = g.db.cursor(dictionary=True)
     query = "SELECT * FROM rental_request WHERE seller_email = %s"
     values = (email,)
     cursor.execute(query,values)
@@ -186,11 +216,11 @@ def return_product():
     data = request.get_json()
     request_id = data.get('request_id')
     requester_email = data.get('requester_email')
-    cursor = db.cursor()
+    cursor = g.db.cursor()
     query = "UPDATE rental_request SET return_status = 'Requested' WHERE request_id = %s AND requester_email = %s AND status = 'Ongoing' AND return_status = 'Not Requested'"
     values = (request_id,requester_email)
     cursor.execute(query,values)
-    db.commit()
+    g.db.commit()
     if cursor.rowcount>0:
         cursor.close()
         return {"Message":"Return Request Send"},200
@@ -203,11 +233,11 @@ def confirm_return():
     data = request.get_json()
     request_id = data.get('request_id')
     seller_email = data.get('seller_email')
-    cursor = db.cursor()
+    cursor = g.db.cursor()
     query = "UPDATE rental_request SET status = 'Returned',return_status = 'Confirmed' WHERE request_id = %s AND seller_email = %s AND status = 'Ongoing' AND return_status = 'Requested'"
     values = (request_id,seller_email)
     cursor.execute(query,values)
-    db.commit()
+    g.db.commit()
     if cursor.rowcount>0:
         cursor.close()
         return {"Message":"Product return confirmed"},200
@@ -217,7 +247,7 @@ def confirm_return():
 @app.route('/return-notifications',methods=['GET'])
 def return_notifications():
     email = request.args.get('email')
-    cursor = db.cursor(dictionary=True)
+    cursor = g.db.cursor(dictionary=True)
     query = "SELECT * FROM rental_request WHERE seller_email = %s AND return_status = 'Requested'"
     values = (email,)
     cursor.execute(query,values)

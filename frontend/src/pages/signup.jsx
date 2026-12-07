@@ -24,7 +24,8 @@ function Signup() {
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    axios.post('http://127.0.0.1:5000/signup', user)
+    // axios.post('http://127.0.0.1:5000/signup', user)
+    axios.post(`${import.meta.env.VITE_API_URL}/signup`, user)
     .then(response => {
       alert(response.data.message)
       navigate('/login')

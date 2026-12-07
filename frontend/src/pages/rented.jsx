@@ -7,11 +7,16 @@ function Rented() {
   const [rentals, setRentals] = useState([])
   const user = JSON.parse(localStorage.getItem('user'))
   const fetchRentals = () => {
-    axios.get('http://127.0.0.1:5000/rented', {
-      params: {
-        email: user.email
-      }
-    })
+    // axios.get('http://127.0.0.1:5000/rented', {
+    //   params: {
+    //     email: user.email
+    //   }
+    // })
+    axios.get(`${import.meta.env.VITE_API_URL}/rented`, {
+  params: {
+    email: user.email
+  }
+})
     .then(response => {
       setRentals(response.data.Products)
     })
@@ -26,10 +31,14 @@ function Rented() {
   }, [])
 
   const handleReturn = (request_id) => {
-    axios.post('http://127.0.0.1:5000/return-product', {
-      request_id: request_id,
-      requester_email: user.email
-    })
+    // axios.post('http://127.0.0.1:5000/return-product', {
+    //   request_id: request_id,
+    //   requester_email: user.email
+    // })
+    axios.post(`${import.meta.env.VITE_API_URL}/return-product`, {
+  request_id: request_id,
+  requester_email: user.email
+})
     .then(response => {
       alert(response.data.Message)
       fetchRentals()

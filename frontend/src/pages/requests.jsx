@@ -7,11 +7,16 @@ function Requests() {
   const [requests, setRequests] = useState([])
   const user = JSON.parse(localStorage.getItem('user'))
   const fetchRequests = () => {
-    axios.get('http://127.0.0.1:5000/seller-requests', {
-      params: {
-        email: user.email
-      }
-    })
+    // axios.get('http://127.0.0.1:5000/seller-requests', {
+    //   params: {
+    //     email: user.email
+    //   }
+    // })
+    axios.get(`${import.meta.env.VITE_API_URL}/seller-requests`, {
+  params: {
+    email: user.email
+  }
+})
     .then(response => {
       setRequests(response.data.Requests)
     })
@@ -25,11 +30,16 @@ function Requests() {
     fetchRequests()
   }, [])
   const handleApproval = (request_id, status) => {
-    axios.post('http://127.0.0.1:5000/rental-approval', {
-      request_id: request_id,
-      status: status,
-      seller_email: user.email
-    })
+    // axios.post('http://127.0.0.1:5000/rental-approval', {
+    //   request_id: request_id,
+    //   status: status,
+    //   seller_email: user.email
+    // })
+    axios.post(`${import.meta.env.VITE_API_URL}/rental-approval`, {
+  request_id: request_id,
+  status: status,
+  seller_email: user.email
+})
     .then(response => {
       alert(response.data.Message)
       fetchRequests()

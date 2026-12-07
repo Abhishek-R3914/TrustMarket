@@ -9,7 +9,8 @@ function ProductDetails() {
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
   useEffect(() => {
-    axios.get(`http://127.0.0.1:5000/product-details/${id}`)
+    // axios.get(`http://127.0.0.1:5000/product-details/${id}`)
+    axios.get(`${import.meta.env.VITE_API_URL}/product-details/${id}`)
     .then(response => {
       setProduct(response.data.Product)
     })
@@ -23,10 +24,14 @@ function ProductDetails() {
   }, [id])
   const handleRequest = () => {
     const user = JSON.parse(localStorage.getItem('user'))
-    axios.post('http://127.0.0.1:5000/rental-request', {
-      product_id: product.product_id,
-      requester_email: user.email
-    })
+    // axios.post('http://127.0.0.1:5000/rental-request', {
+    //   product_id: product.product_id,
+    //   requester_email: user.email
+    // })
+    axios.post(`${import.meta.env.VITE_API_URL}/rental-request`, {
+  product_id: product.product_id,
+  requester_email: user.email
+})
     .then(response => {
       alert(response.data.Message)
     })
