@@ -6,7 +6,8 @@ import os
 app = Flask(__name__)
 # CORS(app, origins=["http://localhost:5173"])
 CORS(app, origins=[
-    "https://frontend-zeta-five-40.vercel.app"
+    "https://frontend-zeta-five-40.vercel.app",
+    "https://frontend-3jgvxoigj-abhishek-r3914s-projects.vercel.app"
 ])
 
 # db = mysql.connector.connect(host = "localhost",user = "root",password = "",database = "trustmarket")
